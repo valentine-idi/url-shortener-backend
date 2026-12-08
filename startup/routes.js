@@ -6,7 +6,10 @@ const usersRoute = require("../routes/users");
 const errors = require("../middlewares/errors");
 
 function routes(app) {
-  const allowedOrigins = ["http://localhost:5173"];
+  const allowedOrigins = [
+    "http://localhost:5173",
+    "http://s3-url-shortener-frontend.s3-website-us-east-1.amazonaws.com",
+  ];
   //json body parser
   app.use(express.json());
 
