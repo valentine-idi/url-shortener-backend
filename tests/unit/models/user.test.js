@@ -1,4 +1,4 @@
-const { User } = require("../../../models/user");
+const { User } = require("../../../models/User");
 const jwt = require("jsonwebtoken");
 
 describe("generateAuthToken", () => {
@@ -9,11 +9,8 @@ describe("generateAuthToken", () => {
   });
 
   afterAll(() => {
-    if (originalSecret) {
-      process.env.JWT_SECRET = originalSecret;
-    } else {
-      delete process.env.JWT_SECRET;
-    }
+    if (originalSecret) process.env.JWT_SECRET = originalSecret;
+    else delete process.env.JWT_SECRET;
   });
 
   it("should generate a valid JWT token", () => {
