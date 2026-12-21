@@ -3,7 +3,7 @@ const isValidUrl = require("../../../utils/isValidUrl");
 describe("isValidUrl", () => {
   it("should return true for a valid URL", () => {
     const url = "https://www.example.com";
-    expect(isValidUrl(url)).toBe(false);
+    expect(isValidUrl(url)).toBe(true);
   });
 
   it("should return false for an invalid URL", () => {
