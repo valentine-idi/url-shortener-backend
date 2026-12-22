@@ -1,3 +1,4 @@
+const config = require("config");
 const mongoose = require("mongoose");
 const Joi = require("joi");
 const validator = require("validator");
@@ -46,7 +47,7 @@ userSchema.pre("save", async function () {
 });
 
 userSchema.methods.generateToken = function () {
-  return jwt.sign({ id: this._id }, process.env.JWT_SECRET);
+  return jwt.sign({ id: this._id }, config.get("jwtSecret"));
 };
 
 const User = mongoose.model("User", userSchema);

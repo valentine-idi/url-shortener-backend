@@ -1,0 +1,9 @@
+{
+  "db": "DB",
+  "jwtSecret": "JWT_SECRET",
+  "baseUrl": "BASE_URL",
+  "port": {
+    "__name": "PORT",
+    "__format": "number"
+  }
+}

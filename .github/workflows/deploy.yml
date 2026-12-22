@@ -6,13 +6,8 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    environment:
-      name: developement
     env:
-      DB: ${{ secrets.DB }}
-      JWT_SECRET: ${{ secrets.JWT_SECRET }}
-      BASE_URL: ${{ vars.BASE_URL }}
-      PORT: ${{ vars.PORT }}
+      NODE_ENV: test
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -21,7 +16,7 @@ jobs:
       - name: Run tests
         id: run-tests
         shell: bash
-        run: npm test -- --verbose --no-color 2>&1 | tee test-results.log
+        run: npm test -- --no-color 2>&1 | tee test-results.log
       - name: Upload test results
         if: failure() && steps.run-tests.outcome == 'failure'
         uses: actions/upload-artifact@v7

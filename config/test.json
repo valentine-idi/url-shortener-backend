@@ -1,0 +1,4 @@
+{
+  "db": "mongodb://127.0.0.1:27017/urlshortener_test",
+  "jwtSecret": "your_test_jwt_secret"
+}

@@ -1,3 +1,4 @@
+const config = require("config");
 const jwt = require("jsonwebtoken");
 
 function optionalAuth(req, res, next) {
@@ -23,7 +24,7 @@ function requireAuth(req, res, next) {
 function verifyToken(header, req, res, next) {
   try {
     const token = header.split(" ")[1];
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, config.get("jwtSecret"));
 
     req.user = decoded;
 

@@ -1,3 +1,4 @@
+const config = require("config");
 const express = require("express");
 const router = express.Router();
 const Link = require("../models/Link");
@@ -20,7 +21,7 @@ router.get(
       id: link._id,
       originalUrl: link.originalUrl,
       shortCode: link.shortCode,
-      shortUrl: `${process.env.BASE_URL}/${link.shortCode}`,
+      shortUrl: `${config.get("baseUrl")}/${link.shortCode}`,
       userId: link.userId,
     }));
 
@@ -53,7 +54,7 @@ router.post(
       id: newLink._id,
       shortCode,
       originalUrl: link,
-      shortUrl: `${process.env.BASE_URL}/${shortCode}`,
+      shortUrl: `${config.get("baseUrl")}/${shortCode}`,
       userId: req.user?.id || undefined,
     });
   }),
