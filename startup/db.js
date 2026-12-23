@@ -6,7 +6,7 @@ function dbConnect() {
   const db = config.get("db");
   mongoose
     .connect(db)
-    .then(() => logger.info(`Connected to database: ${db}`))
+    .then(() => logger.info(`Connected to database`))
     .catch((err) =>
       logger.error("Error Connecting to MongoDB", {
         message: err.message,

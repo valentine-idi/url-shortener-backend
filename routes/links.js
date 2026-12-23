@@ -14,7 +14,7 @@ router.get(
     const userId = req.user.id;
 
     const links = await Link.find({ userId }).select(
-      "_id shortUrl shortCode originalUrl userId",
+      "_id shortCode originalUrl userId",
     );
 
     const newLinks = links.map((link) => ({
