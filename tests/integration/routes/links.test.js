@@ -81,6 +81,11 @@ describe("/api/links", () => {
       expect(res.body).toHaveProperty("shortCode");
       expect(res.body).toHaveProperty("shortUrl");
       expect(res.body.originalUrl).toBe(data.link);
+
+      //Check if the link is saved in the database
+      const linkInDb = await Link.findOne({ shortCode: res.body.shortCode });
+      expect(linkInDb).not.toBeNull();
+      expect(linkInDb.originalUrl).toBe(data.link);
     });
   });
 
@@ -90,20 +95,42 @@ describe("/api/links", () => {
       expect(res.status).toBe(401);
     });
 
-    // it("should return 404 if link does not exist", async () => {
-    //   // Create a user and generate a token
-    //   const user = new User({
-    //     name: "testuser",
-    //     email: "another@test.com",
-    //     password: "password",
-    //   });
-    //   await user.save();
-    //   const token = user.generateToken();
+    it("should return 200 and delete the link if user is logged in and link exists", async () => {
+      // Create a user and generate a token
+      const user = new User({
+        name: "testuser",
+        email: "testuser@test.com",
+        password: "password",
+      });
+      await user.save();
+      const token = user.generateToken();
 
-    //   const res = await request(server)
-    //     .delete("/api/links/123")
-    //     .set("Authorization", `Bearer ${token}`);
-    //   expect(res.status).toBe(404);
-    // });
+      // Create a link for the user
+      const link = new Link({
+        shortCode: "xyz789",
+        originalUrl: "https://www.example.com",
+        userId: user._id,
+      });
+      await link.save();
+
+      const res = await request(server)
+        .delete(`/api/links/${link._id}`)
+        .set("Authorization", `Bearer ${token}`);
+      expect(res.status).toBe(200);
+
+      // Check if the link is deleted from the database
+      const deletedLink = await Link.findById(link._id);
+      expect(deletedLink).toBeNull();
+    });
+
+    it("should return 404 if link does not exist", async () => {
+      // Create a user and generate a token
+      const token = new User({}).generateToken();
+
+      const res = await request(server)
+        .delete(`/api/links/123`)
+        .set("Authorization", `Bearer ${token}`);
+      expect(res.status).toBe(404);
+    });
   });
 });

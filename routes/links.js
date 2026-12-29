@@ -1,6 +1,8 @@
 const config = require("config");
 const express = require("express");
+const mongoose = require("mongoose");
 const router = express.Router();
+const validateObjectId = require("../middlewares/validateObjectId");
 const Link = require("../models/Link");
 const generateShortCode = require("../utils/generateShortCode");
 const isValidUrl = require("../utils/isValidUrl");
@@ -62,7 +64,7 @@ router.post(
 
 router.delete(
   "/:id",
-  requireAuth,
+  [requireAuth, validateObjectId],
   asyncHandler(async (req, res) => {
     const userId = req.user.id;
     const link = await Link.findById(req.params.id);

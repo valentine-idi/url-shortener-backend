@@ -34,4 +34,4 @@ function verifyToken(header, req, res, next) {
   }
 }
 
-module.exports = { optionalAuth, requireAuth };
+module.exports = { optionalAuth, requireAuth, verifyToken };
